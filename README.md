@@ -24,14 +24,17 @@ powershell
 
 Invoke-Command -ComputerName $Computer -AsJob -ScriptBlock {
 
-    # Remove existing IP and Default Gateway to prevent conflicts
+ Remove existing IP and Default Gateway to prevent conflicts
+ 
     Remove-NetIPAddress -InterfaceAlias $using:Adapter -AddressFamily IPv4 -Confirm:$false -ErrorAction SilentlyContinue
     Remove-NetRoute -InterfaceAlias $using:Adapter -AddressFamily IPv4 -Confirm:$false -ErrorAction SilentlyContinue
 
-    # Assign the new Static IP and Gateway
+ Assign the new Static IP and Gateway
+ 
     New-NetIPAddress -InterfaceAlias $using:Adapter -IPAddress $using:NewIP -PrefixLength $using:Prefix -DefaultGateway $using:Gateway
 
-    # Set the DNS Servers
+ Set the DNS Servers
+ 
     Set-DnsClientServerAddress -InterfaceAlias $using:Adapter -ServerAddresses $using:DNS
 
 
