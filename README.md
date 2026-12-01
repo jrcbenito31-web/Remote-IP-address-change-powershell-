@@ -5,7 +5,7 @@ Before changing anything, get the remote workstation's network adapter name (Int
 
 <b>powershell<b/>
 
-<i>Invoke-Command -ComputerName "WORKSTATION-01" -ScriptBlock {
+- <i>Invoke-Command -ComputerName "WORKSTATION-01" -ScriptBlock {
     Get-NetIPConfiguration
 }<i/>
 
